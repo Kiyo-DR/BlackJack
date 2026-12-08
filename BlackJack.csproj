@@ -8,4 +8,11 @@
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
 
+  <ItemGroup>
+    <!-- [ŽETONŲ PAVEIKSLĖLIAI] žetonai įdedami į programą -->
+    <EmbeddedResource Include="Images\chip*.png" LogicalName="%(Filename)%(Extension)" />
+    <!-- [KORTŲ PAVEIKSLĖLIAI] kortos ir nugarėlė įdedamos į programą -->
+    <EmbeddedResource Include="Images\Cards\*.png" LogicalName="%(Filename)%(Extension)" />
+  </ItemGroup>
+
 </Project>

@@ -11,11 +11,16 @@ namespace BlackJack
         private Label labelPlayerScore;
         private Label labelDealerScore;
         private Label labelStatus;
-        private Panel panelScore;
-        private Label labelScoreTitle;
-        private Label labelWins;
-        private Label labelLosses;
-        private Label labelDraws;
+        private Panel panelMoney;
+        private Label labelMoneyTitle;
+        private Label labelBalance;
+        private Label labelBet;
+        private Button buttonChip5;
+        private Button buttonChip10;
+        private Button buttonChip20;
+        private Button buttonChip50;
+        private Button buttonChip100;
+        private Button buttonClearBet;
 
         protected override void Dispose(bool disposing)
         {
@@ -34,14 +39,19 @@ namespace BlackJack
             labelPlayerScore = new Label();
             labelDealerScore = new Label();
             labelStatus = new Label();
-            panelScore = new Panel();
-            labelScoreTitle = new Label();
-            labelWins = new Label();
-            labelLosses = new Label();
-            labelDraws = new Label();
+            panelMoney = new Panel();
+            labelMoneyTitle = new Label();
+            labelBalance = new Label();
+            labelBet = new Label();
+            buttonChip5 = new Button();
+            buttonChip10 = new Button();
+            buttonChip20 = new Button();
+            buttonChip50 = new Button();
+            buttonChip100 = new Button();
+            buttonClearBet = new Button();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox2).BeginInit();
-            panelScore.SuspendLayout();
+            panelMoney.SuspendLayout();
             SuspendLayout();
             // 
             // pictureBox1
@@ -71,7 +81,7 @@ namespace BlackJack
             button1.Name = "button1";
             button1.Size = new Size(120, 42);
             button1.TabIndex = 0;
-            button1.Text = "Hit";
+            button1.Text = "Deal";
             button1.UseVisualStyleBackColor = true;
             button1.Click += button1_Click;
             // 
@@ -128,62 +138,138 @@ namespace BlackJack
             labelStatus.Name = "labelStatus";
             labelStatus.Size = new Size(850, 34);
             labelStatus.TabIndex = 5;
-            labelStatus.Text = "Choose Hit or Stand.";
+            labelStatus.Text = "Place your bet with the chips, then click Deal.";
             labelStatus.TextAlign = ContentAlignment.MiddleCenter;
             // 
-            // panelScore
+            // panelMoney
             // 
-            panelScore.BackColor = Color.FromArgb(10, 72, 51);
-            panelScore.BorderStyle = BorderStyle.FixedSingle;
-            panelScore.Controls.Add(labelScoreTitle);
-            panelScore.Controls.Add(labelWins);
-            panelScore.Controls.Add(labelLosses);
-            panelScore.Controls.Add(labelDraws);
-            panelScore.Location = new Point(12, 20);
-            panelScore.Name = "panelScore";
-            panelScore.Size = new Size(190, 220);
-            panelScore.TabIndex = 8;
+            panelMoney.BackColor = Color.FromArgb(10, 72, 51);
+            panelMoney.BorderStyle = BorderStyle.FixedSingle;
+            panelMoney.Controls.Add(labelMoneyTitle);
+            panelMoney.Controls.Add(labelBalance);
+            panelMoney.Controls.Add(labelBet);
+            panelMoney.Location = new Point(12, 20);
+            panelMoney.Name = "panelMoney";
+            panelMoney.Size = new Size(190, 220);
+            panelMoney.TabIndex = 8;
             // 
-            // labelScoreTitle
+            // labelMoneyTitle
             // 
-            labelScoreTitle.Font = new Font("Segoe UI", 16F, FontStyle.Bold);
-            labelScoreTitle.ForeColor = Color.White;
-            labelScoreTitle.Location = new Point(15, 18);
-            labelScoreTitle.Name = "labelScoreTitle";
-            labelScoreTitle.Size = new Size(155, 34);
-            labelScoreTitle.TabIndex = 0;
-            labelScoreTitle.Text = "SCORE";
-            labelScoreTitle.TextAlign = ContentAlignment.MiddleCenter;
+            labelMoneyTitle.Font = new Font("Segoe UI", 16F, FontStyle.Bold);
+            labelMoneyTitle.ForeColor = Color.White;
+            labelMoneyTitle.Location = new Point(15, 18);
+            labelMoneyTitle.Name = "labelMoneyTitle";
+            labelMoneyTitle.Size = new Size(155, 34);
+            labelMoneyTitle.TabIndex = 0;
+            labelMoneyTitle.Text = "MONEY";
+            labelMoneyTitle.TextAlign = ContentAlignment.MiddleCenter;
             // 
-            // labelWins
+            // labelBalance
             // 
-            labelWins.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
-            labelWins.ForeColor = Color.White;
-            labelWins.Location = new Point(18, 72);
-            labelWins.Name = "labelWins";
-            labelWins.Size = new Size(150, 28);
-            labelWins.TabIndex = 1;
-            labelWins.Text = "Wins: 0";
+            labelBalance.Font = new Font("Segoe UI", 20F, FontStyle.Bold);
+            labelBalance.ForeColor = Color.Gold;
+            labelBalance.Location = new Point(15, 70);
+            labelBalance.Name = "labelBalance";
+            labelBalance.Size = new Size(155, 45);
+            labelBalance.TabIndex = 1;
+            labelBalance.Text = "$500";
+            labelBalance.TextAlign = ContentAlignment.MiddleCenter;
             // 
-            // labelLosses
+            // labelBet
             // 
-            labelLosses.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
-            labelLosses.ForeColor = Color.White;
-            labelLosses.Location = new Point(18, 117);
-            labelLosses.Name = "labelLosses";
-            labelLosses.Size = new Size(150, 28);
-            labelLosses.TabIndex = 2;
-            labelLosses.Text = "Losses: 0";
+            labelBet.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
+            labelBet.ForeColor = Color.White;
+            labelBet.Location = new Point(15, 140);
+            labelBet.Name = "labelBet";
+            labelBet.Size = new Size(155, 28);
+            labelBet.TabIndex = 2;
+            labelBet.Text = "Bet: $0";
+            labelBet.TextAlign = ContentAlignment.MiddleCenter;
             // 
-            // labelDraws
+            // buttonChip5
             // 
-            labelDraws.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
-            labelDraws.ForeColor = Color.White;
-            labelDraws.Location = new Point(18, 162);
-            labelDraws.Name = "labelDraws";
-            labelDraws.Size = new Size(150, 28);
-            labelDraws.TabIndex = 3;
-            labelDraws.Text = "Draws: 0";
+            buttonChip5.BackColor = Color.FromArgb(18, 91, 65);
+            buttonChip5.FlatStyle = FlatStyle.Flat;
+            buttonChip5.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
+            buttonChip5.ForeColor = Color.White;
+            buttonChip5.Location = new Point(46, 576);
+            buttonChip5.Name = "buttonChip5";
+            buttonChip5.Size = new Size(58, 58);
+            buttonChip5.TabIndex = 9;
+            buttonChip5.Tag = "5";
+            buttonChip5.Text = "5";
+            buttonChip5.UseVisualStyleBackColor = false;
+            buttonChip5.Click += Chip_Click;
+            // 
+            // buttonChip10
+            // 
+            buttonChip10.BackColor = Color.FromArgb(18, 91, 65);
+            buttonChip10.FlatStyle = FlatStyle.Flat;
+            buttonChip10.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
+            buttonChip10.ForeColor = Color.White;
+            buttonChip10.Location = new Point(112, 576);
+            buttonChip10.Name = "buttonChip10";
+            buttonChip10.Size = new Size(58, 58);
+            buttonChip10.TabIndex = 10;
+            buttonChip10.Tag = "10";
+            buttonChip10.Text = "10";
+            buttonChip10.UseVisualStyleBackColor = false;
+            buttonChip10.Click += Chip_Click;
+            // 
+            // buttonChip20
+            // 
+            buttonChip20.BackColor = Color.FromArgb(18, 91, 65);
+            buttonChip20.FlatStyle = FlatStyle.Flat;
+            buttonChip20.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
+            buttonChip20.ForeColor = Color.White;
+            buttonChip20.Location = new Point(178, 576);
+            buttonChip20.Name = "buttonChip20";
+            buttonChip20.Size = new Size(58, 58);
+            buttonChip20.TabIndex = 11;
+            buttonChip20.Tag = "20";
+            buttonChip20.Text = "20";
+            buttonChip20.UseVisualStyleBackColor = false;
+            buttonChip20.Click += Chip_Click;
+            // 
+            // buttonChip50
+            // 
+            buttonChip50.BackColor = Color.FromArgb(18, 91, 65);
+            buttonChip50.FlatStyle = FlatStyle.Flat;
+            buttonChip50.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
+            buttonChip50.ForeColor = Color.White;
+            buttonChip50.Location = new Point(244, 576);
+            buttonChip50.Name = "buttonChip50";
+            buttonChip50.Size = new Size(58, 58);
+            buttonChip50.TabIndex = 12;
+            buttonChip50.Tag = "50";
+            buttonChip50.Text = "50";
+            buttonChip50.UseVisualStyleBackColor = false;
+            buttonChip50.Click += Chip_Click;
+            // 
+            // buttonChip100
+            // 
+            buttonChip100.BackColor = Color.FromArgb(18, 91, 65);
+            buttonChip100.FlatStyle = FlatStyle.Flat;
+            buttonChip100.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            buttonChip100.ForeColor = Color.White;
+            buttonChip100.Location = new Point(310, 576);
+            buttonChip100.Name = "buttonChip100";
+            buttonChip100.Size = new Size(58, 58);
+            buttonChip100.TabIndex = 13;
+            buttonChip100.Tag = "100";
+            buttonChip100.Text = "100";
+            buttonChip100.UseVisualStyleBackColor = false;
+            buttonChip100.Click += Chip_Click;
+            // 
+            // buttonClearBet
+            // 
+            buttonClearBet.Location = new Point(751, 579);
+            buttonClearBet.Name = "buttonClearBet";
+            buttonClearBet.Size = new Size(120, 42);
+            buttonClearBet.TabIndex = 14;
+            buttonClearBet.Text = "Clear Bet";
+            buttonClearBet.UseVisualStyleBackColor = true;
+            buttonClearBet.Click += buttonClearBet_Click;
             // 
             // Form1
             // 
@@ -191,7 +277,13 @@ namespace BlackJack
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(18, 91, 65);
             ClientSize = new Size(1134, 661);
-            Controls.Add(panelScore);
+            Controls.Add(buttonClearBet);
+            Controls.Add(buttonChip100);
+            Controls.Add(buttonChip50);
+            Controls.Add(buttonChip20);
+            Controls.Add(buttonChip10);
+            Controls.Add(buttonChip5);
+            Controls.Add(panelMoney);
             Controls.Add(labelStatus);
             Controls.Add(labelDealerScore);
             Controls.Add(labelPlayerScore);
@@ -204,9 +296,10 @@ namespace BlackJack
             Name = "Form1";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Blackjack";
+            Load += Form1_Load_1;
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox2).EndInit();
-            panelScore.ResumeLayout(false);
+            panelMoney.ResumeLayout(false);
             ResumeLayout(false);
         }
     }
